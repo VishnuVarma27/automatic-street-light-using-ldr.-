@@ -1,0 +1,28 @@
+Task 02 – Timers and Non-Blocking Code
+
+Objective
+
+To implement non-blocking code using the millis() function in Arduino.
+
+Components Used
+
+- Arduino Uno
+- LDR Sensor
+- 10kΩ Resistor
+
+Working
+
+The program performs two tasks independently:
+
+1. Reads the LDR sensor every 100 milliseconds.
+2. Blinks the built-in LED every 1000 milliseconds.
+
+Concept Used
+
+The millis() function checks elapsed time without stopping the Arduino program.
+
+The delay() function is not used in the main loop.
+
+Result
+
+The LDR sensor readings are displayed in the Serial Monitor while the built-in LED blinks every second.
