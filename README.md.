@@ -29,3 +29,7 @@ Working
 Result
 
 The device successfully sends sensor readings through MQTT and supports offline buffering and automatic reconnection.
+## Task 03 – Wokwi Simulation
+
+[View Wokwi Project]
+https://wokwi.com/projects/484125575556985857
