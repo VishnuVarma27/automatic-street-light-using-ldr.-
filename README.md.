@@ -1,0 +1,31 @@
+Task 03 – Network-Connected Device
+
+Objective
+
+To build an ESP32-based IoT device that sends sensor readings over Wi-Fi using MQTT.
+
+Components Used
+
+- ESP32
+- LDR sensor
+- 10kΩ resistor
+
+Technologies Used
+
+- Arduino C++
+- Wi-Fi
+- MQTT
+- PubSubClient library
+
+Working
+
+1. ESP32 connects to Wi-Fi.
+2. LDR measures light intensity.
+3. Sensor readings are published to an MQTT server.
+4. If the connection is lost, readings are stored in an offline buffer.
+5. The device attempts to reconnect automatically.
+6. Stored readings are published after reconnection.
+
+Result
+
+The device successfully sends sensor readings through MQTT and supports offline buffering and automatic reconnection.
