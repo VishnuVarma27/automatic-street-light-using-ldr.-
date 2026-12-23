@@ -1,0 +1,55 @@
+
+#include <WiFi.h>
+#include <PubSubClient.h>
+#include "secrets.h"
+
+#define LDR_PIN 34
+#define LED_PIN 2
+
+const char* mqtt_server = "test.mosquitto.org";
+const int mqtt_port = 1883;
+const char* topic = "upstartinterns/task03/light";
+
+WiFiClient espClient;
+PubSubClient client(espClient);
+
+unsigned long lastRead = 0;
+
+void setup() {
+  Serial.begin(115200);
+
+  pinMode(LDR_PIN, INPUT);
+  pinMode(LED_PIN, OUTPUT);
+
+  WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
+
+  client.setServer(mqtt_server, mqtt_port);
+}
+
+void loop() {
+  if (WiFi.status() == WL_CONNECTED) {
+    if (!client.connected()) {
+      client.connect("ESP32_Task04_Device");
+    }
+    client.loop();
+  }
+
+  if (millis() - lastRead >= 2000) {
+    lastRead = millis();
+
+    int light = analogRead(LDR_PIN);
+    int led = light < 2000 ? 1 : 0;
+
+    digitalWrite(LED_PIN, led);
+
+    if (client.connected()) {
+      char payload[80];
+      snprintf(payload, sizeof(payload),
+        "{\"light\":%d,\"led\":%d}", light, led);
+
+      client.publish(topic, payload);
+    }
+
+    Serial.println(light);
+  }
+}
