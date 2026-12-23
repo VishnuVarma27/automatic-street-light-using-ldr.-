@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Smart Light IoT Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+
+  <style>
+    body {
+      font-family: Arial;
+      background: #eeeaff;
+      text-align: center;
+      padding: 20px;
+    }
+
+    h1 {
+      color: #6554a4;
+    }
+
+    .card {
+      background: white;
+      padding: 25px;
+      margin: 20px auto;
+      max-width: 350px;
+      border-radius: 15px;
+    }
+
+    .value {
+      font-size: 30px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>Smart Light Monitoring</h1>
+
+<div class="card">
+  <h3>Connection Status</h3>
+  <p id="connection">Connecting...</p>
+</div>
+
+<div class="card">
+  <h3>Light Sensor Reading</h3>
+  <p class="value" id="light">--</p>
+</div>
+
+<div class="card">
+  <h3>LED Status</h3>
+  <p class="value" id="led">--</p>
+</div>
+
+<script>
+const topic = "upstartinterns/task03/light";
+
+const client = mqtt.connect(
+  "wss://test.mosquitto.org:8081/mqtt"
+);
+
+client.on("connect", function() {
+  document.getElementById("connection").innerText =
+    "Connected";
+
+  client.subscribe(topic);
+});
+
+client.on("message", function(topic, message) {
+  const data = JSON.parse(message.toString());
+
+  document.getElementById("light").innerText =
+    data.light;
+
+  document.getElementById("led").innerText =
+    data.led ? "ON" : "OFF";
+});
+</script>
+
+</body>
+</html>
