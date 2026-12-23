@@ -1,0 +1,34 @@
+
+# Smart Automatic Light Monitoring System
+
+## Project Description
+This is an IoT-based smart lighting system using an ESP32 and LDR sensor.
+
+## Components Required
+- ESP32
+- LDR sensor
+- LED
+- 10K ohm resistor
+- Connecting wires
+
+## Working
+1. LDR detects surrounding light.
+2. ESP32 reads the light intensity.
+3. LED automatically switches according to the light level.
+4. Sensor readings are sent through Wi-Fi.
+5. MQTT transfers the readings to the dashboard.
+6. Dashboard displays live sensor readings and LED status.
+
+## Communication
+- Protocol: MQTT
+- Broker: test.mosquitto.org
+- Topic: upstartinterns/task03/light
+
+## Reliability
+- Wi-Fi reconnection
+- MQTT reconnection
+- Non-blocking timing
+- Offline data buffer
+
+## Security
+Wi-Fi credentials are stored separately and excluded from the public repository.
